@@ -1,0 +1,12 @@
+{
+  "name": "world-pulse-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "World Pulse RSS API backend",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
