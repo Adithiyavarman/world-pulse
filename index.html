@@ -5,42 +5,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="World Pulse - Daily world, India and trending news.">
+<meta name="theme-color" content="#14234a">
 <title>World Pulse | தினசரி செய்திகள்</title>
+
 <style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#637087;--accent:#315efb;--line:#e5eaf2}
+:root{
+ --bg:#f4f7fb;--card:#fff;--ink:#172033;
+ --muted:#637087;--accent:#315efb;--line:#e5eaf2;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif}
-header{background:linear-gradient(120deg,#14234a,#315efb);color:white;padding:28px 18px}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif
+}
+header{
+ background:linear-gradient(120deg,#14234a,#315efb);
+ color:white;padding:28px 18px
+}
 .wrap{max-width:1100px;margin:auto}
 h1{margin:0;font-size:clamp(28px,5vw,42px)}
 header p{color:#e1e8ff}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-nav a{background:#eaf0ff;color:#2446bd;padding:9px 13px;border-radius:999px;text-decoration:none;font-size:14px}
+nav a{
+ background:#eaf0ff;color:#2446bd;padding:9px 13px;
+ border-radius:999px;text-decoration:none;font-size:14px
+}
+nav a:hover{background:white}
 main{padding:22px 16px 50px}
-.intro{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 5px 18px #1d35570a}
+.intro{color:var(--muted);line-height:1.6}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:15px
+}
+.card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:16px;padding:17px;
+ box-shadow:0 5px 18px #1d35570a
+}
 .card h2{font-size:19px;margin:5px 0}
 .card p{color:var(--muted);font-size:14px;line-height:1.55}
 .icon{font-size:25px}
 .news-list{padding-left:22px;display:grid;gap:9px}
-.news-list a{color:#2446bd;text-decoration:none;font-weight:650;font-size:14px}
+.news-list a{
+ color:#2446bd;text-decoration:none;font-weight:650;font-size:14px;
+ line-height:1.5
+}
 .news-list a:hover{text-decoration:underline}
 .status{font-size:13px;color:var(--muted)}
-button{border:0;background:var(--accent);color:white;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+button{
+ border:0;background:var(--accent);color:white;
+ border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer
+}
+button:disabled{opacity:.6;cursor:wait}
 .search{display:flex;gap:8px;margin:18px 0}
-.search input{flex:1;min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px;font-size:15px}
-.note{background:#fff8e8;border:1px solid #f4e3b7;border-radius:13px;padding:14px;color:#74551b;font-size:13px;line-height:1.6;margin-top:20px}
+.search input{
+ flex:1;min-width:0;padding:13px;
+ border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.note{
+ background:#fff8e8;border:1px solid #f4e3b7;
+ border-radius:13px;padding:14px;color:#74551b;
+ font-size:13px;line-height:1.6;margin-top:20px
+}
 footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 #article-reader{display:none;margin-top:18px}
 #reader-body{line-height:1.8;white-space:pre-wrap}
+#reader-source{display:inline-block;margin-top:12px}
+section{scroll-margin-top:15px}
+@media(max-width:600px){
+ nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}
+ nav a{white-space:nowrap}
+ .search button{padding:10px}
+}
 </style>
 </head>
+
 <body>
 <header>
 <div class="wrap">
 <h1>🌍 World Pulse</h1>
 <p>உலகத்தில் என்ன நடக்கிறது? தினமும் தெரிந்துகொள் · News in simple Tamil</p>
+
 <nav>
 <a href="#world">World</a>
 <a href="#india">India</a>
@@ -50,25 +96,32 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 <a href="#entertainment">Entertainment</a>
 <a href="#science">Science</a>
 <a href="#history">History</a>
+<a href="#politics">Politics</a>
+<a href="#weather">Weather</a>
 <a href="#trending">Trending</a>
 </nav>
 </div>
 </header>
 
 <main class="wrap">
-<p class="intro">சமீபத்திய செய்தித் தலைப்புகளையும் சுருக்கங்களையும் World Pulse-க்குள்ளேயே படிக்கலாம்.</p>
+
+<p class="intro">
+சமீபத்திய செய்தித் தலைப்புகளையும் சுருக்கங்களையும்
+World Pulse-க்குள்ளேயே படிக்கலாம்.
+</p>
 
 <form class="search" id="search-form">
 <input id="search-input" placeholder="Search news headlines..." aria-label="Search news">
 <button type="submit">Search</button>
 </form>
-<p id="search-status" class="status"></p>
+<p id="search-status" class="status" aria-live="polite"></p>
 
 <section class="grid" style="margin-bottom:18px">
+
 <article class="card">
 <div class="icon">🇮🇳🔥</div>
 <h2>India Trending</h2>
-<p>இந்தியாவில் அதிகம் தேடப்படும் தலைப்புகள்.</p>
+<p>இந்தியாவில் அதிகம் பேசப்படும் தலைப்புகள்.</p>
 <p class="status" id="india-status">ஏற்றப்படுகிறது...</p>
 <ol class="news-list" id="india-list"></ol>
 <button id="india-refresh" type="button">↻ Refresh India</button>
@@ -82,9 +135,11 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 <ol class="news-list" id="world-list"></ol>
 <button id="world-refresh" type="button">↻ Refresh World</button>
 </article>
+
 </section>
 
 <section class="card" id="all-category-trends">
+
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
 <div>
 <div class="icon">📰🌍</div>
@@ -95,34 +150,146 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 </div>
 
 <div class="grid" style="margin-top:15px">
-<article class="card"><h2>🌍 World</h2><p class="status" id="world-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="world-cat-list"></ol></article>
-<article class="card"><h2>🇮🇳 India & Tamil Nadu</h2><p class="status" id="india-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="india-cat-list"></ol></article>
-<article class="card"><h2>🤖 Technology & AI</h2><p class="status" id="tech-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="tech-cat-list"></ol></article>
-<article class="card"><h2>📈 Business & Economy</h2><p class="status" id="business-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="business-cat-list"></ol></article>
-<article class="card"><h2>🏏 Sports</h2><p class="status" id="sports-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="sports-cat-list"></ol></article>
-<article class="card"><h2>🎬 Entertainment</h2><p class="status" id="entertainment-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="entertainment-cat-list"></ol></article>
-<article class="card"><h2>🔬 Science & Space</h2><p class="status" id="science-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="science-cat-list"></ol></article>
-<article class="card"><h2>🏛️ History & Archaeology</h2><p class="status" id="history-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="history-cat-list"></ol></article>
-<article class="card"><h2>🌦️ Weather</h2><p class="status" id="weather-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="weather-cat-list"></ol></article>
-<article class="card"><h2>🔥 Viral & Trending</h2><p class="status" id="viral-cat-status">ஏற்றப்படுகிறது...</p><ol class="news-list" id="viral-cat-list"></ol></article>
+
+<article class="card">
+<h2>🌍 World</h2>
+<p class="status" id="world-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="world-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>🇮🇳 India & Tamil Nadu</h2>
+<p class="status" id="india-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="india-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>🤖 Technology & AI</h2>
+<p class="status" id="tech-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="tech-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>📈 Business & Economy</h2>
+<p class="status" id="business-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="business-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>🏏 Sports</h2>
+<p class="status" id="sports-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="sports-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>🎬 Entertainment</h2>
+<p class="status" id="entertainment-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="entertainment-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>🔬 Science & Space</h2>
+<p class="status" id="science-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="science-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>🏛️ History & Archaeology</h2>
+<p class="status" id="history-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="history-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>🏛️ Politics</h2>
+<p class="status" id="politics-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="politics-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>🌦️ Weather</h2>
+<p class="status" id="weather-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="weather-cat-list"></ol>
+</article>
+
+<article class="card">
+<h2>🔥 Viral & Trending</h2>
+<p class="status" id="viral-cat-status">ஏற்றப்படுகிறது...</p>
+<ol class="news-list" id="viral-cat-list"></ol>
+</article>
+
 </div>
 </section>
 
 <section class="grid" style="margin-top:18px">
-<article class="card" id="world"><h2>🌍 World News</h2><p>உலக நாடுகள், சர்வதேச உறவுகள் மற்றும் முக்கிய நிகழ்வுகள்.</p></article>
-<article class="card" id="india"><h2>🇮🇳 India News</h2><p>இந்தியா, தமிழ்நாடு, அரசு, கல்வி மற்றும் முக்கிய நிகழ்வுகள்.</p></article>
-<article class="card" id="tech"><h2>🤖 Technology</h2><p>AI, smartphones, apps, software மற்றும் புதிய கண்டுபிடிப்புகள்.</p></article>
-<article class="card" id="business"><h2>📈 Business</h2><p>பங்குச்சந்தை, பொருளாதாரம், நிறுவனங்கள் மற்றும் வணிகம்.</p></article>
-<article class="card" id="sports"><h2>🏏 Sports</h2><p>Cricket, football மற்றும் விளையாட்டுச் செய்திகள்.</p></article>
-<article class="card" id="entertainment"><h2>🎬 Entertainment</h2><p>தமிழ், மலையாளம் மற்றும் உலக சினிமா, OTT செய்திகள்.</p></article>
-<article class="card" id="science"><h2>🔬 Science</h2><p>NASA, விண்வெளி மற்றும் அறிவியல் கண்டுபிடிப்புகள்.</p></article>
-<article class="card" id="history"><h2>🏛️ History</h2><p>பண்டைய நாகரிகங்கள் மற்றும் தொல்லியல் செய்திகள்.</p></article>
-<article class="card" id="trending"><h2>🔥 Trending</h2><p>இணையத்தில் அதிகம் பேசப்படும் தலைப்புகள்.</p></article>
+
+<article class="card" id="world">
+<h2>🌍 World News</h2>
+<p>உலக நாடுகள், சர்வதேச உறவுகள் மற்றும் முக்கிய நிகழ்வுகள்.</p>
+</article>
+
+<article class="card" id="india">
+<h2>🇮🇳 India News</h2>
+<p>இந்தியா, தமிழ்நாடு, அரசு, கல்வி மற்றும் முக்கிய நிகழ்வுகள்.</p>
+</article>
+
+<article class="card" id="tech">
+<h2>🤖 Technology</h2>
+<p>AI, smartphones, apps, software மற்றும் புதிய கண்டுபிடிப்புகள்.</p>
+</article>
+
+<article class="card" id="business">
+<h2>📈 Business</h2>
+<p>பங்குச்சந்தை, பொருளாதாரம், நிறுவனங்கள் மற்றும் வணிகம்.</p>
+</article>
+
+<article class="card" id="sports">
+<h2>🏏 Sports</h2>
+<p>Cricket, football மற்றும் விளையாட்டுச் செய்திகள்.</p>
+</article>
+
+<article class="card" id="entertainment">
+<h2>🎬 Entertainment</h2>
+<p>தமிழ், மலையாளம் மற்றும் உலக சினிமா, OTT செய்திகள்.</p>
+</article>
+
+<article class="card" id="science">
+<h2>🔬 Science</h2>
+<p>NASA, விண்வெளி மற்றும் அறிவியல் கண்டுபிடிப்புகள்.</p>
+</article>
+
+<article class="card" id="history">
+<h2>🏛️ History</h2>
+<p>பண்டைய நாகரிகங்கள் மற்றும் தொல்லியல் செய்திகள்.</p>
+</article>
+
+<article class="card" id="politics">
+<h2>🏛️ Politics</h2>
+<p>இந்திய மற்றும் உலக அரசியல், தேர்தல்கள் மற்றும் அரசுக் கொள்கைகள்.</p>
+</article>
+
+<article class="card" id="weather">
+<h2>🌦️ Weather</h2>
+<p>வானிலை, காலநிலை மற்றும் இயற்கைச் செய்திகள்.</p>
+</article>
+
+<article class="card" id="trending">
+<h2>🔥 Trending</h2>
+<p>இணையத்தில் அதிகம் பேசப்படும் தலைப்புகள்.</p>
+</article>
+
 </section>
 
 <div class="note">
-<strong>குறிப்பு:</strong> செய்திகள் backend RSS API மூலம் ஏற்றப்படுகின்றன. பொதுவாக headlines மற்றும் short summaries மட்டுமே கிடைக்கும். முழு செய்தியைப் படிக்க source link தேவைப்படலாம்.
+<strong>குறிப்பு:</strong>
+செய்திகள் backend RSS API மூலம் ஏற்றப்படுகின்றன.
+பொதுவாக headlines மற்றும் short summaries மட்டுமே கிடைக்கும்.
+முழு செய்தியைப் படிக்க source link தேவைப்படலாம்.
 </div>
+
+<section class="card" id="search-results" style="display:none;margin-top:18px">
+<h2>🔎 Search Results</h2>
+<ol class="news-list" id="search-list"></ol>
+</section>
 
 <section class="card" id="article-reader" aria-live="polite">
 <button id="reader-back" type="button">← Back to headlines</button>
@@ -130,140 +297,265 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 <h2 id="reader-title"></h2>
 <p id="reader-date" class="status"></p>
 <p id="reader-body"></p>
-<p class="status">குறிப்பு: RSS feed வழங்கும் headline மற்றும் summary மட்டுமே இங்கே காட்டப்படும்.</p>
+<a id="reader-source" target="_blank" rel="noopener noreferrer">Read original news source ↗</a>
 </section>
+
 </main>
 
-<footer>World Pulse · Learn something about the world every day 🌏</footer>
+<footer>
+World Pulse · Learn something about the world every day 🌏
+</footer>
 
 <script>
 (() => {
+
 const categories = [
-['world-cat','World'],
-['india-cat','India & Tamil Nadu'],
-['tech-cat','Technology & AI'],
-['business-cat','Business & Economy'],
-['sports-cat','Sports'],
-['entertainment-cat','Entertainment'],
-['history-cat','History & Archaeology'],
-['science-cat','Science & Space'],
-['weather-cat','Weather'],
-['viral-cat','Viral & Trending']
+ {id:'world-cat',feed:'world',name:'World'},
+ {id:'india-cat',feed:'india',name:'India & Tamil Nadu'},
+ {id:'tech-cat',feed:'technology',name:'Technology & AI'},
+ {id:'business-cat',feed:'business',name:'Business & Economy'},
+ {id:'sports-cat',feed:'sports',name:'Sports'},
+ {id:'entertainment-cat',feed:'entertainment',name:'Entertainment'},
+ {id:'science-cat',feed:'science',name:'Science & Space'},
+ {id:'history-cat',feed:'history',name:'History & Archaeology'},
+ {id:'politics-cat',feed:'politics',name:'Politics'},
+ {id:'weather-cat',feed:'weather',name:'Weather'},
+ {id:'viral-cat',feed:'viral',name:'Viral & Trending'}
 ];
 
 let allItems = [];
+let loading = false;
 
 async function fetchBackendFeed(feedKey) {
-const response = await fetch('/api/news?feed=' + encodeURIComponent(feedKey), {cache:'no-store'});
-if (!response.ok) throw new Error('API error: ' + response.status);
-const data = await response.json();
-if (!Array.isArray(data.items)) throw new Error('Invalid API response');
-return data.items;
+ const response = await fetch(
+  '/api/news?feed=' + encodeURIComponent(feedKey),
+  {cache:'no-store'}
+ );
+
+ if (!response.ok) {
+  throw new Error('API error: ' + response.status);
+ }
+
+ const data = await response.json();
+
+ if (!Array.isArray(data.items)) {
+  throw new Error('Invalid API response');
+ }
+
+ return data.items;
 }
 
-function openArticle(item, category) {
-document.getElementById('reader-title').textContent = item.title || 'News';
-document.getElementById('reader-category').textContent = category;
-document.getElementById('reader-date').textContent = item.pubDate || '';
-document.getElementById('reader-body').textContent = item.description || 'இந்தச் செய்திக்கான சுருக்கம் தற்போது கிடைக்கவில்லை.';
-const reader = document.getElementById('article-reader');
-reader.style.display = 'block';
-reader.scrollIntoView({behavior:'smooth'});
+function addItems(feedKey, items) {
+ allItems = allItems.filter(item => item.feed !== feedKey);
+
+ items.forEach(item => {
+  allItems.push({...item,feed:feedKey});
+ });
 }
 
-async function loadFeed(key, name) {
-const list = document.getElementById(key + '-list');
-const status = document.getElementById(key + '-status');
-list.innerHTML = '';
-status.textContent = 'செய்திகள் ஏற்றப்படுகின்றன...';
+function showArticle(item, category) {
+ document.getElementById('reader-title').textContent =
+  item.title || 'News';
 
-try {
-const items = await fetchBackendFeed(key);
-allItems = allItems.filter(x => x.feed !== key);
-items.forEach(item => allItems.push({...item, feed:key}));
+ document.getElementById('reader-category').textContent = category;
 
-items.slice(0,10).forEach(item => {
-const li = document.createElement('li');
-const a = document.createElement('a');
-a.href = '#article-reader';
-a.textContent = item.title;
-a.addEventListener('click', e => {
-e.preventDefault();
-openArticle(item, name);
+ document.getElementById('reader-date').textContent =
+  item.pubDate || '';
+
+ document.getElementById('reader-body').textContent =
+  item.description || 'இந்தச் செய்திக்கான சுருக்கம் தற்போது கிடைக்கவில்லை.';
+
+ const source = document.getElementById('reader-source');
+ const link = item.link || '';
+
+ if (/^https?:\/\//i.test(link)) {
+  source.href = link;
+  source.style.display = 'inline-block';
+ } else {
+  source.removeAttribute('href');
+  source.style.display = 'none';
+ }
+
+ const reader = document.getElementById('article-reader');
+ reader.style.display = 'block';
+ reader.scrollIntoView({behavior:'smooth'});
+}
+
+function displayItems(listId, items, category) {
+ const list = document.getElementById(listId);
+ list.innerHTML = '';
+
+ if (!items.length) {
+  const li = document.createElement('li');
+  li.textContent = 'தற்போது செய்திகள் கிடைக்கவில்லை.';
+  list.appendChild(li);
+  return;
+ }
+
+ items.slice(0,10).forEach(item => {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+
+  a.href = '#article-reader';
+  a.textContent = item.title || 'News headline';
+
+  a.addEventListener('click', event => {
+   event.preventDefault();
+   showArticle(item,category);
+  });
+
+  li.appendChild(a);
+  list.appendChild(li);
+ });
+}
+
+async function loadCategory(category) {
+ const list = document.getElementById(category.id + '-list');
+ const status = document.getElementById(category.id + '-status');
+
+ status.textContent = 'செய்திகள் ஏற்றப்படுகின்றன...';
+ list.innerHTML = '';
+
+ try {
+  const items = await fetchBackendFeed(category.feed);
+
+  addItems(category.feed,items);
+
+  displayItems(list.id,items,category.name);
+
+  status.textContent =
+   items.length + ' headlines · ' +
+   new Date().toLocaleTimeString('en-IN');
+
+  return items;
+
+ } catch(error) {
+  console.error('Feed error:',category.feed,error);
+
+  status.textContent =
+   'இந்த feed இப்போது கிடைக்கவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  return [];
+ }
+}
+
+async function loadTrending(feedKey,listId,statusId,name) {
+ const status = document.getElementById(statusId);
+ const list = document.getElementById(listId);
+
+ status.textContent = 'செய்திகள் ஏற்றப்படுகின்றன...';
+ list.innerHTML = '';
+
+ try {
+  const items = await fetchBackendFeed(feedKey);
+
+  addItems(feedKey,items);
+  displayItems(listId,items,name);
+
+  status.textContent =
+   items.length + ' headlines · ' +
+   new Date().toLocaleTimeString('en-IN');
+
+ } catch(error) {
+  console.error('Trending error:',feedKey,error);
+  status.textContent = 'செய்திகளை ஏற்ற முடியவில்லை.';
+ }
+}
+
+async function refreshAll() {
+ if (loading) return;
+
+ loading = true;
+
+ const button = document.getElementById('all-refresh');
+ button.disabled = true;
+
+ try {
+  await Promise.all([
+   ...categories.map(category => loadCategory(category)),
+   loadTrending('india','india-list','india-status','India Trending'),
+   loadTrending('world','world-list','world-status','World Trending')
+  ]);
+ } finally {
+  loading = false;
+  button.disabled = false;
+ }
+}
+
+document.getElementById('india-refresh').addEventListener('click',() => {
+ loadTrending('india','india-list','india-status','India Trending');
 });
-li.appendChild(a);
-list.appendChild(li);
-});
-status.textContent = 'Updated: ' + new Date().toLocaleTimeString('en-IN');
-} catch(error) {
-status.textContent = 'இந்த feed இப்போது கிடைக்கவில்லை. மீண்டும் முயற்சிக்கவும்.';
-}
-}
 
-async function loadCategory(key, name) {
-const list = document.getElementById(key + '-list');
-const status = document.getElementById(key + '-status');
-list.innerHTML = '';
-status.textContent = 'Live API feed ஏற்றப்படுகிறது...';
-
-try {
-const items = await fetchBackendFeed(key);
-allItems = allItems.filter(x => x.feed !== key);
-items.forEach(item => allItems.push({...item, feed:key}));
-
-items.slice(0,6).forEach(item => {
-const li = document.createElement('li');
-const a = document.createElement('a');
-a.href = '#article-reader';
-a.textContent = item.title;
-a.addEventListener('click', e => {
-e.preventDefault();
-openArticle(item, name);
-});
-li.appendChild(a);
-list.appendChild(li);
-});
-status.textContent = 'Updated: ' + new Date().toLocaleTimeString('en-IN');
-} catch(error) {
-status.textContent = 'இந்த feed இப்போது கிடைக்கவில்லை. Refresh செய்து பார்க்கவும்.';
-}
-}
-
-function refreshAll() {
-loadFeed('india','India Trending');
-loadFeed('world','World Trending');
-categories.forEach(([key,name]) => loadCategory(key,name));
-}
-
-document.getElementById('india-refresh').addEventListener('click', () => loadFeed('india','India Trending'));
-document.getElementById('world-refresh').addEventListener('click', () => loadFeed('world','World Trending'));
-document.getElementById('all-refresh').addEventListener('click', refreshAll);
-
-document.getElementById('search-form').addEventListener('submit', e => {
-e.preventDefault();
-const query = document.getElementById('search-input').value.trim().toLowerCase();
-const status = document.getElementById('search-status');
-if (!query) {
-status.textContent = 'Search keyword enter pannunga.';
-return;
-}
-const matches = allItems.filter(item => (item.title || '').toLowerCase().includes(query));
-status.textContent = matches.length
-? matches.length + ' matching headlines found in loaded news.'
-: 'Loaded headlines-la matching news kidaikkavillai. Refresh All pannunga.';
-if (matches.length) {
-openArticle(matches[0], 'Search Result');
-}
+document.getElementById('world-refresh').addEventListener('click',() => {
+ loadTrending('world','world-list','world-status','World Trending');
 });
 
-document.getElementById('reader-back').addEventListener('click', () => {
-document.getElementById('article-reader').style.display = 'none';
-document.getElementById('all-category-trends').scrollIntoView({behavior:'smooth'});
+document.getElementById('all-refresh').addEventListener('click',refreshAll);
+
+document.getElementById('search-form').addEventListener('submit',event => {
+ event.preventDefault();
+
+ const query = document.getElementById('search-input')
+  .value.trim().toLowerCase();
+
+ const status = document.getElementById('search-status');
+ const section = document.getElementById('search-results');
+ const list = document.getElementById('search-list');
+
+ list.innerHTML = '';
+
+ if (!query) {
+  status.textContent = 'Search keyword enter pannunga.';
+  section.style.display = 'none';
+  return;
+ }
+
+ const matches = allItems.filter(item => {
+  const text = (
+   (item.title || '') + ' ' +
+   (item.description || '')
+  ).toLowerCase();
+
+  return text.includes(query);
+ });
+
+ status.textContent = matches.length
+  ? matches.length + ' matching headlines found.'
+  : 'Matching news kidaikkavillai. Refresh All pannunga.';
+
+ section.style.display = 'block';
+
+ matches.forEach(item => {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+
+  a.href = '#article-reader';
+  a.textContent = item.title || 'News headline';
+
+  a.addEventListener('click',event => {
+   event.preventDefault();
+   showArticle(item,item.feed);
+  });
+
+  li.appendChild(a);
+  list.appendChild(li);
+ });
+
+ section.scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('reader-back').addEventListener('click',() => {
+ document.getElementById('article-reader').style.display = 'none';
 });
 
 refreshAll();
-setInterval(refreshAll, 30 * 60 * 1000);
+
+setInterval(() => {
+ refreshAll();
+},30 * 60 * 1000);
+
 })();
 </script>
+
 </body>
 </html>
