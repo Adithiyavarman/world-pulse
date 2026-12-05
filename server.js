@@ -6,75 +6,120 @@ const app = express();
 const parser = new Parser({ timeout: 20000 });
 const PORT = process.env.PORT || 3000;
 
-const FEEDS = {
-  india: "https://news.google.com/rss/search?q=India+Tamil+Nadu&hl=en-IN&gl=IN&ceid=IN:en",
-  world: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
-  technology: "https://news.google.com/rss/search?q=technology+AI&hl=en-US&gl=US&ceid=US:en",
-  business: "https://news.google.com/rss/search?q=business+economy&hl=en-IN&gl=IN&ceid=IN:en",
-  sports: "https://news.google.com/rss/search?q=sports+cricket+football&hl=en-IN&gl=IN&ceid=IN:en",
-  entertainment: "https://news.google.com/rss/search?q=entertainment+movies&hl=en-IN&gl=IN&ceid=IN:en",
-  science: "https://news.google.com/rss/search?q=science+space+NASA&hl=en-US&gl=US&ceid=US:en",
-  history: "https://news.google.com/rss/search?q=history+archaeology&hl=en-US&gl=US&ceid=US:en",
-  politics: "https://news.google.com/rss/search?q=India+world+politics+government+elections&hl=en-IN&gl=IN&ceid=IN:en",
-  weather: "https://news.google.com/rss/search?q=India+weather+climate&hl=en-IN&gl=IN&ceid=IN:en",
-  health: "https://news.google.com/rss/search?q=health+medicine&hl=en-IN&gl=IN&ceid=IN:en",
-  viral: "https://trends.google.com/trending/rss?geo=IN"
+const LANGUAGES = {
+  en:["en-US","US","US:en"],
+  ta:["ta-IN","IN","IN:ta"],
+  hi:["hi-IN","IN","IN:hi"],
+  ml:["ml-IN","IN","IN:ml"],
+  te:["te-IN","IN","IN:te"],
+  kn:["kn-IN","IN","IN:kn"],
+  bn:["bn-IN","IN","IN:bn"],
+  mr:["mr-IN","IN","IN:mr"],
+  gu:["gu-IN","IN","IN:gu"],
+  pa:["pa-IN","IN","IN:pa"],
+  ur:["ur","IN","IN:ur"],
+  ar:["ar","AE","AE:ar"],
+  es:["es-ES","ES","ES:es"],
+  fr:["fr-FR","FR","FR:fr"],
+  de:["de-DE","DE","DE:de"],
+  pt:["pt-PT","PT","PT:pt"],
+  ru:["ru-RU","RU","RU:ru"],
+  ja:["ja-JP","JP","JP:ja"],
+  ko:["ko-KR","KR","KR:ko"],
+  zh:["zh-CN","CN","CN:zh-Hans"]
 };
 
-app.get("/api/health", (req, res) => {
-  res.json({ ok: true, service: "World Pulse API" });
+const FEEDS = {
+  india:"India Tamil Nadu",
+  world:"world international",
+  technology:"technology artificial intelligence",
+  business:"business economy",
+  sports:"sports cricket football",
+  entertainment:"entertainment movies",
+  science:"science space",
+  history:"history archaeology",
+  politics:"politics government elections",
+  weather:"weather climate",
+  health:"health medicine",
+  viral:"trending"
+};
+
+function buildFeedUrl(feed,lang) {
+  const locale = LANGUAGES[lang] || LANGUAGES.en;
+  return "https://news.google.com/rss/search?q=" +
+    encodeURIComponent(FEEDS[feed]) +
+    "&hl=" + encodeURIComponent(locale[0]) +
+    "&gl=" + encodeURIComponent(locale[1]) +
+    "&ceid=" + encodeURIComponent(locale[2]);
+}
+
+app.get("/api/health",(req,res)=>{
+  res.json({ok:true,service:"World Pulse API"});
 });
 
-app.get("/api/feeds", (req, res) => {
-  res.json({ feeds: Object.keys(FEEDS) });
+app.get("/api/languages",(req,res)=>{
+  res.json({
+    languages:Object.keys(LANGUAGES).map(code=>({code}))
+  });
 });
 
-app.get("/api/news", async (req, res) => {
-  const feedName = String(req.query.feed || "india").toLowerCase();
+app.get("/api/feeds",(req,res)=>{
+  res.json({feeds:Object.keys(FEEDS)});
+});
 
-  if (!Object.prototype.hasOwnProperty.call(FEEDS, feedName)) {
+app.get("/api/news",async(req,res)=>{
+  const feed = String(req.query.feed || "india").toLowerCase();
+  const lang = String(req.query.lang || "en").toLowerCase();
+
+  if(!FEEDS[feed]){
+    return res.status(400).json({error:"Invalid feed"});
+  }
+
+  if(!LANGUAGES[lang]){
     return res.status(400).json({
-      error: "Invalid feed",
-      availableFeeds: Object.keys(FEEDS)
+      error:"Unsupported language",
+      availableLanguages:Object.keys(LANGUAGES)
     });
   }
 
-  try {
-    const feed = await parser.parseURL(FEEDS[feedName]);
+  try{
+    const parsed = await parser.parseURL(buildFeedUrl(feed,lang));
 
-    const items = (feed.items || []).slice(0, 25).map(item => ({
-      title: item.title || "News headline",
-      description: item.contentSnippet || item.summary || "",
-      pubDate: item.pubDate || item.isoDate || "",
-      link: item.link || "",
-      source: item.source || feed.title || "News source"
+    const items = (parsed.items || []).slice(0,25).map(item=>({
+      title:item.title || "News headline",
+      description:item.contentSnippet || item.summary || "",
+      pubDate:item.pubDate || item.isoDate || "",
+      link:item.link || "",
+      source:item.source || parsed.title || "News source",
+      language:lang
     }));
 
-    res.set("Cache-Control", "public, max-age=300");
+    res.set("Cache-Control","public, max-age=300");
 
     res.json({
-      feed: feedName,
-      updatedAt: new Date().toISOString(),
-      total: items.length,
+      feed,
+      language:lang,
+      updatedAt:new Date().toISOString(),
+      total:items.length,
       items
     });
-  } catch (error) {
-    console.error("RSS error:", feedName, error.message);
-
+  }catch(error){
+    console.error("RSS error:",feed,lang,error.message);
     res.status(502).json({
-      error: "Unable to load news feed",
-      feed: feedName,
-      items: []
+      error:"Unable to load news feed",
+      feed,
+      language:lang,
+      items:[]
     });
   }
 });
 
 app.use(express.static(path.join(__dirname)));
 
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+app.get("/",(req,res)=>{
+  res.sendFile(path.join(__dirname,"index.html"));
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log("World Pulse API running on port " + PORT);
+app.listen(PORT,"0.0.0.0",()=>{
+  console.log("World Pulse API running on port "+PORT);
 });
